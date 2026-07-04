@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background-color: #b5502d33;
+  }
+  *:focus-visible {
+    outline: 2px solid #b5502d;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* Ticket-stub price badge — the signature element */
+  .price-tag {
+    @apply relative inline-flex items-center gap-1 bg-ink text-paper font-mono text-sm px-2.5 py-1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-rust text-paper font-display font-medium
+           px-5 py-2.5 tracking-wide transition-colors hover:bg-ink disabled:opacity-40 disabled:pointer-events-none;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border border-ink text-ink font-display font-medium
+           px-5 py-2.5 tracking-wide transition-colors hover:bg-ink hover:text-paper;
+  }
+
+  .input-field {
+    @apply w-full border border-line bg-paper px-3 py-2.5 text-ink placeholder:text-slate/60
+           focus:border-ink transition-colors;
+  }
+
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-slate;
+  }
+}
